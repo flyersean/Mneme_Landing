@@ -45,6 +45,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#architecture">Architecture</a>
         <a href="#memory-lab">Memory Lab</a>
+        <a href="#multi-proxy">Multi-Proxy</a>
         <a href="#screenshots">Interface</a>
         <a href="#harness">Harness</a>
         <a href="#extensions">Extensions</a>
@@ -70,8 +71,9 @@
             Mneme sits between your clients and your models — adding
             <strong>confidence-floored FAISS memory</strong>, <strong>provenance grading</strong>,
             <strong>40 toggleable tools + MCP</strong>, a <strong>durable agent harness</strong>,
-            and a <strong>full web UI</strong>. Swap between local Ollama weights and 300+ hosted
-            models without losing a single memory.
+            and a <strong>full web UI</strong>. Run many proxies side by side — sharing one memory,
+            isolating their own, or with memory switched off entirely — and swap between local Ollama
+            weights and 300+ hosted models without losing a single memory.
           </p>
 
           <div class="hero-actions">
@@ -262,11 +264,200 @@
       </div>
     </section>
 
-    <!-- REAL SCREENSHOTS GALLERY -->
-    <section id="screenshots" class="section">
+    <!-- MULTI-PROXY / MEMORY CONTROL PLANE -->
+    <section id="multi-proxy" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">03 / LIVE INTERFACE</span>
+          <span class="section-tag">03 / MULTI-PROXY CONTROL PLANE</span>
+          <h2>Many proxies. One memory — or none at all.</h2>
+          <p>
+            Every proxy is an independent instance on its own port, and memory is a
+            <strong>per-instance switch</strong>, not a global one. Run a fleet that shares one brain,
+            a sandbox that remembers nothing, or a worker that saves everything and injects none of it —
+            all on the same box, all at the same time.
+          </p>
+        </div>
+
+        <!-- Fleet diagram: 4 proxies, 3 memory modes, 2 databases -->
+        <div class="fleet-shell">
+          <div class="fleet-head">
+            <span class="fleet-label">ONE HOST · FOUR PROXIES · THREE MEMORY MODES</span>
+            <span class="fleet-legend">
+              <i class="dot dot-shared"></i>shared DB
+              <i class="dot dot-isolated"></i>isolated DB
+              <i class="dot dot-off"></i>no memory
+            </span>
+          </div>
+
+          <div class="fleet-grid">
+            <article class="fleet-card" data-mode="shared">
+              <div class="fleet-port">:8080 <span class="fleet-role">main chat</span></div>
+              <h3>Shared brain</h3>
+              <code class="fleet-cfg">db_path: ~/mneme/chunks/mneme.db</code>
+              <div class="fleet-flags">
+                <span class="flag on">memory_enabled: true</span>
+                <span class="flag on">inject_enabled: true</span>
+              </div>
+              <p>Full read + write. What you teach this proxy, every shared proxy knows.</p>
+            </article>
+
+            <article class="fleet-card" data-mode="shared">
+              <div class="fleet-port">:8081 <span class="fleet-role">coding worker</span></div>
+              <h3>Same memory, save-only</h3>
+              <code class="fleet-cfg">db_path: ~/mneme/chunks/mneme.db</code>
+              <div class="fleet-flags">
+                <span class="flag on">memory_enabled: true</span>
+                <span class="flag off">inject_enabled: false</span>
+              </div>
+              <p>Writes everything it learns into the shared DB, but never gets memory stuffed into its prompt — a clean-context worker that still feeds the brain.</p>
+            </article>
+
+            <article class="fleet-card" data-mode="isolated">
+              <div class="fleet-port">:8082 <span class="fleet-role">scratch sandbox</span></div>
+              <h3>Isolated brain</h3>
+              <code class="fleet-cfg">db_path: ~/mneme/chunks/sandbox/mneme.db</code>
+              <div class="fleet-flags">
+                <span class="flag on">memory_enabled: true</span>
+                <span class="flag on">inject_enabled: true</span>
+              </div>
+              <p>Its own DB and its own FAISS index. Experiments never leak into your real memory.</p>
+            </article>
+
+            <article class="fleet-card" data-mode="off">
+              <div class="fleet-port">:8083 <span class="fleet-role">stateless API</span></div>
+              <h3>Memory off</h3>
+              <code class="fleet-cfg">db_path: (unused)</code>
+              <div class="fleet-flags">
+                <span class="flag off">memory_enabled: false</span>
+                <span class="flag off">inject_enabled: false</span>
+              </div>
+              <p>No retrieval, no staging, no <code>search_memory</code> — just the model, the system prompt, and the tool loop. A plain OpenAI endpoint.</p>
+            </article>
+          </div>
+
+          <div class="fleet-foot">
+            <code>GET /system/status</code> lists every instance on the machine — port, model, running state,
+            owner PID, and code path. One dashboard manages them all.
+          </div>
+        </div>
+
+        <!-- Granularity of control: the 3 switches -->
+        <div class="control-grid">
+          <article class="control-card">
+            <div class="control-tag">SWITCH 1 · MASTER</div>
+            <h3><code>storage.memory_enabled</code></h3>
+            <p>
+              Gates <em>everything</em>: retrieval, injection, conversation staging, tool-result archiving,
+              and <code>search_memory</code>. Off means the proxy is a plain model endpoint with tools.
+            </p>
+            <div class="control-modes">
+              <span class="mode-pill on">true → full memory</span>
+              <span class="mode-pill off">false → stateless</span>
+            </div>
+          </article>
+
+          <article class="control-card">
+            <div class="control-tag">SWITCH 2 · DIRECTION</div>
+            <h3><code>storage.inject_enabled</code></h3>
+            <p>
+              Splits read from write. <strong>Save-only</strong> keeps staging and archiving on — turns and tool
+              results still land in the DB and <code>search_memory</code> still works — while injection is skipped.
+              Flip it the other way (<code>memory_enabled: false</code>, <code>inject_enabled: true</code>) and you get
+              the inverse: a proxy that recalls from a DB it never writes to.
+            </p>
+            <div class="control-modes">
+              <span class="mode-pill on">true → read + write</span>
+              <span class="mode-pill off">false → save-only</span>
+            </div>
+          </article>
+
+          <article class="control-card">
+            <div class="control-tag">SWITCH 3 · DEPTH</div>
+            <h3><code>storage.memory_only</code></h3>
+            <p>
+              Chooses the layer. Memory-only keeps retrieval, grading, and the full tool loop but drops the
+              strategy/learning layer (no strategy save or injection, no belief evolution, no learning mode).
+              Full build turns all of it on.
+            </p>
+            <div class="control-modes">
+              <span class="mode-pill on">true → memory-only</span>
+              <span class="mode-pill off">false → full build</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Per-proxy knobs table -->
+        <div class="knob-shell">
+          <div class="knob-head">
+            <span>PER-PROXY KNOBS — SET IN EACH INSTANCE'S <code>mneme.yaml</code></span>
+            <span class="knob-note">memory switches hot-reload; storage paths need a restart</span>
+          </div>
+          <div class="knob-table" role="table">
+            <div class="knob-row knob-row-head" role="row">
+              <span role="columnheader">Knob</span>
+              <span role="columnheader">Controls</span>
+              <span role="columnheader">Reload</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>storage.memory_enabled</code>
+              <span>All memory: inject, save, search</span>
+              <span class="reload live">live</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>storage.inject_enabled</code>
+              <span>Injection only (save + search stay on)</span>
+              <span class="reload live">live</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>storage.memory_only</code>
+              <span>Strategy / learning layer on or off</span>
+              <span class="reload live">live</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>storage.db_path</code>
+              <span>Share one DB across proxies, or isolate</span>
+              <span class="reload restart">restart</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>storage.chunk_dir</code>
+              <span>Per-instance staging + tools + FAISS index</span>
+              <span class="reload restart">restart</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>retrieval.inject_min_similarity</code>
+              <span>Similarity floor — how much gets injected</span>
+              <span class="reload live">live</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>retrieval.max_injected_tokens</code>
+              <span>Token budget for injected memory</span>
+              <span class="reload live">live</span>
+            </div>
+            <div class="knob-row" role="row">
+              <code>storage.inject_system</code>
+              <span>Mneme's system instructions on or off</span>
+              <span class="reload restart">restart</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proxy-callout">
+          <div class="proxy-callout-icon">⚙</div>
+          <div>
+            <strong>One DB, many proxies — the supported shape.</strong>
+            Point several instances at the same <code>db_path</code> and they share one memory and one FAISS
+            index; give an instance its own <code>db_path</code> and it is fully isolated. Never run several
+            separate DBs out of one directory — they would fight over a single index file.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL SCREENSHOTS GALLERY -->
+    <section id="screenshots" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 / LIVE INTERFACE</span>
           <h2>A full browser workbench, captured live.</h2>
           <p>
             Every screenshot below was captured directly from a running Mneme instance — no
@@ -304,10 +495,10 @@
     </section>
 
     <!-- DURABLE AGENT HARNESS & ICM WORKSPACE -->
-    <section id="harness" class="section section-alt">
+    <section id="harness" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">04 / AGENT HARNESS</span>
+          <span class="section-tag">05 / AGENT HARNESS</span>
           <h2>Runs that outlive a single turn.</h2>
           <p>
             A <strong>run</strong> is a durable multi-step goal backed by <code>harness.db</code>
@@ -359,10 +550,10 @@
     </section>
 
     <!-- EXTENSIONS & MULTI-ROLE BENTO -->
-    <section id="extensions" class="section">
+    <section id="extensions" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">05 / EXTENSIONS &amp; MODELS</span>
+          <span class="section-tag">06 / EXTENSIONS &amp; MODELS</span>
           <h2>Built to be hacked on.</h2>
           <p>
             Extensions are plain HTTP services — never import proxy internals or touch its database.
@@ -430,6 +621,7 @@
             <p>
               42 keys hot-reload on the next request. Agents inspect live settings via
               <code>list_config_keys</code> and <code>describe_setting</code> instead of guessing.
+              Memory itself is a per-proxy switch — see <a href="#multi-proxy">Multi-Proxy</a>.
             </p>
           </article>
 
@@ -449,7 +641,7 @@
     <section id="quickstart" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">06 / TRY IT NOW</span>
+          <span class="section-tag">07 / TRY IT NOW</span>
           <h2>Up and running in five minutes.</h2>
           <p>
             All you need is Python 3 and either a local Ollama server or a hosted API key.
