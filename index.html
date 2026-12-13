@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mneme — Self-Hosted AI Architecture Layer</title>
+  <meta name="description" content="Persistent provenance-tracked memory, 40 real tools, a durable agent harness, and a full web UI for Ollama and 300+ OpenAI-compatible models. Free and open source (MIT)." />
+  <link rel="canonical" href="https://flyersean.github.io/Mneme_Landing/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#050811" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mneme" />
+  <meta property="og:title" content="Mneme — Self-Hosted AI Architecture Layer" />
+  <meta property="og:description" content="Persistent provenance-tracked memory, 40 real tools, a durable agent harness, and a full web UI for Ollama and 300+ OpenAI-compatible models. Free and open source (MIT)." />
+  <meta property="og:url" content="https://flyersean.github.io/Mneme_Landing/" />
+  <meta property="og:image" content="https://flyersean.github.io/Mneme_Landing/assets/chat.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mneme — Self-Hosted AI Architecture Layer" />
+  <meta name="twitter:description" content="Persistent provenance-tracked memory, 40 real tools, a durable agent harness, and a full web UI for Ollama and 300+ OpenAI-compatible models." />
+  <meta name="twitter:image" content="https://flyersean.github.io/Mneme_Landing/assets/chat.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background animated vector-memory constellation -->
+  <canvas id="memory-bg" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="6" r="2.5" fill="var(--cyan)"/>
+            <circle cx="18" cy="6" r="2.5" fill="var(--amber)"/>
+            <circle cx="12" cy="18" r="2.5" fill="var(--emerald)"/>
+            <path d="M8 7.2L11 15.8M16 7.2L13 15.8M8.5 6H15.5" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7"/>
+          </svg>
+        </span>
+        <span class="brand-name">Mneme</span>
+        <span class="badge badge-mit">MIT · Open Source</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#architecture">Architecture</a>
+        <a href="#memory-lab">Memory Lab</a>
+        <a href="#screenshots">Interface</a>
+        <a href="#harness">Harness</a>
+        <a href="#extensions">Extensions</a>
+        <a href="#quickstart" class="nav-cta">Try in 5 min</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Self-Hosted · Local-First · OpenAI-Compatible Substrate
+          </div>
+          <h1>
+            The AI workbench<br />
+            <span class="gradient-text">you actually own.</span>
+          </h1>
+          <p class="hero-sub">
+            Mneme sits between your clients and your models — adding
+            <strong>confidence-floored FAISS memory</strong>, <strong>provenance grading</strong>,
+            <strong>40 toggleable tools + MCP</strong>, a <strong>durable agent harness</strong>,
+            and a <strong>full web UI</strong>. Swap between local Ollama weights and 300+ hosted
+            models without losing a single memory.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#quickstart" class="btn btn-primary">
+              <span>Run it locally</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/flyersean/Mneme" target="_blank" rel="noopener" class="btn btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              <span>flyersean/Mneme</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-val">40</span>
+              <span class="stat-label">Built-in tools + MCP</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">160+</span>
+              <span class="stat-label">Config keys (42 hot-reload)</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">300+</span>
+              <span class="stat-label">models.dev providers + Ollama</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">100%</span>
+              <span class="stat-label">Free &amp; MIT licensed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Terminal / Telemetry Card -->
+        <div class="hero-terminal">
+          <div class="term-header">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span class="term-title">mneme-proxy :8080 — live substrate</span>
+            <span class="term-status"><span class="pulse-dot"></span>READY</span>
+          </div>
+          <div class="term-body">
+            <div class="term-line"><span class="t-prompt">$</span> <span class="t-cmd">curl -sSL -o /tmp/install.sh https://raw.githubusercontent.com/flyersean/Mneme/main/scripts/install.sh &amp;&amp; bash /tmp/install.sh</span></div>
+            <div class="term-line t-dim"># Point any OpenAI SDK, Open WebUI, Pi, or Canvas IDE at localhost:8080/v1</div>
+            <div class="term-divider"></div>
+            <div class="term-stream" id="hero-log" aria-live="polite">
+              <!-- Animated by app.js -->
+            </div>
+          </div>
+          <div class="term-footer">
+            <code>http://localhost:8080/chat</code>
+            <button class="copy-mini" data-copy="curl -sSL -o /tmp/install.sh https://raw.githubusercontent.com/flyersean/Mneme/main/scripts/install.sh && MNEME_BRANCH=main bash /tmp/install.sh">Copy install</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ARCHITECTURE FLOW -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 / ARCHITECTURE</span>
+          <h2>One proxy. Every model. Zero lock-in.</h2>
+          <p>
+            Use Mneme as a standalone 13-page web app, or treat it as a programmable substrate
+            behind your own scripts, vibe-coding IDEs, and local Ollama rigs. Click a mode to trace
+            how a request moves through the layer.
+          </p>
+        </div>
+
+        <div class="arch-controls" role="tablist" aria-label="Architecture scenarios">
+          <button class="arch-btn active" data-flow="memory" role="tab" aria-selected="true">Memory Recall</button>
+          <button class="arch-btn" data-flow="tools" role="tab" aria-selected="false">Parallel Tools + MCP</button>
+          <button class="arch-btn" data-flow="harness" role="tab" aria-selected="false">Durable Harness Run</button>
+          <button class="arch-btn" data-flow="swarm" role="tab" aria-selected="false">Multi-Model Swarm</button>
+        </div>
+
+        <div class="arch-stage">
+          <svg class="arch-svg" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Connection paths -->
+            <path id="path-client-proxy" d="M220 160 C275 160, 295 160, 345 160" class="arch-edge"/>
+            <path id="path-proxy-memory" d="M615 125 C670 125, 680 75, 735 75" class="arch-edge"/>
+            <path id="path-proxy-model" d="M615 160 C675 160, 685 160, 735 160" class="arch-edge"/>
+            <path id="path-proxy-disk" d="M615 195 C670 195, 680 245, 735 245" class="arch-edge"/>
+
+            <!-- Animated packets -->
+            <circle id="pkt-1" r="5" fill="var(--cyan)" filter="url(#glow-cyan)" class="packet"/>
+            <circle id="pkt-2" r="5" fill="var(--amber)" filter="url(#glow-cyan)" class="packet"/>
+            <circle id="pkt-3" r="5" fill="var(--emerald)" filter="url(#glow-cyan)" class="packet"/>
+
+            <!-- Node: Clients -->
+            <g class="arch-node" data-node="client">
+              <rect x="20" y="90" width="200" height="140" rx="14" class="node-box"/>
+              <text x="40" y="122" class="node-kicker">CLIENTS &amp; EXTENSIONS</text>
+              <text x="40" y="148" class="node-title">Web UI · Canvas IDE</text>
+              <text x="40" y="172" class="node-sub">OpenAI SDK · Pi · Swarms</text>
+              <text x="40" y="196" class="node-sub">Telegram · Custom Scripts</text>
+            </g>
+
+            <!-- Node: Mneme Proxy -->
+            <g class="arch-node node-core" data-node="proxy">
+              <rect x="345" y="62" width="270" height="196" rx="16" class="node-box node-box-core"/>
+              <text x="370" y="95" class="node-kicker" fill="var(--cyan)">MNEME PROXY (:8080)</text>
+              <text x="370" y="124" class="node-title">Architecture Layer</text>
+              <text x="370" y="152" class="node-sub">• FAISS floor + Provenance tags</text>
+              <text x="370" y="176" class="node-sub">• 40 built-in tools + live MCP</text>
+              <text x="370" y="200" class="node-sub">• Durable harness + Skills</text>
+              <text x="370" y="224" class="node-sub">• Jev classifier (/decide)</text>
+            </g>
+
+            <!-- Node: Memory -->
+            <g class="arch-node" data-node="memory">
+              <rect x="735" y="30" width="205" height="86" rx="12" class="node-box"/>
+              <text x="755" y="58" class="node-kicker" fill="var(--cyan)">PERSISTENT MEMORY</text>
+              <text x="755" y="82" class="node-title">SQLite + FAISS</text>
+              <text x="755" y="102" class="node-sub">1024-dim · self-healing</text>
+            </g>
+
+            <!-- Node: Models -->
+            <g class="arch-node" data-node="model">
+              <rect x="735" y="128" width="205" height="72" rx="12" class="node-box"/>
+              <text x="755" y="154" class="node-kicker" fill="var(--amber)">MODEL BACKENDS</text>
+              <text x="755" y="178" class="node-title">Ollama / 300+ APIs</text>
+            </g>
+
+            <!-- Node: Workspace -->
+            <g class="arch-node" data-node="disk">
+              <rect x="735" y="212" width="205" height="80" rx="12" class="node-box"/>
+              <text x="755" y="238" class="node-kicker" fill="var(--emerald)">ON-DISK STATE</text>
+              <text x="755" y="262" class="node-title">ICM Runs &amp; Blackboard</text>
+              <text x="755" y="280" class="node-sub">harness.db · stages/ · files</text>
+            </g>
+          </svg>
+
+          <div class="arch-trace" id="arch-trace">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MEMORY & PROVENANCE LAB -->
+    <section id="memory-lab" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">02 / MEMORY ENGINE</span>
+          <h2>Not a chat-history dump.</h2>
+          <p>
+            Most RAG wrappers blindly stuff the top-K nearest chunks into your prompt — poisoning
+            context with stale or hallucinated recall. Drag the live
+            <code>retrieval.inject_min_similarity</code> floor below to see how Mneme gates memory
+            and tags provenance.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-controls">
+            <div class="lab-query">
+              <span class="mono-label">USER QUERY</span>
+              <div class="query-box">"What similarity floor should I use for qwen3-embedding-8b on my local rig?"</div>
+            </div>
+            <div class="lab-slider-wrap">
+              <div class="slider-header">
+                <label for="sim-slider" class="mono-label">retrieval.inject_min_similarity</label>
+                <span class="slider-readout" id="sim-value">0.45</span>
+              </div>
+              <input id="sim-slider" type="range" min="0.20" max="0.85" step="0.01" value="0.45" />
+              <div class="slider-ticks">
+                <span>0.20 (noisy)</span>
+                <span>0.45 (qwen3 default)</span>
+                <span>0.62 (voyage-4)</span>
+                <span>0.85 (strict)</span>
+              </div>
+            </div>
+            <div class="lab-summary" id="lab-summary"></div>
+          </div>
+
+          <div class="chunk-list" id="chunk-list">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL SCREENSHOTS GALLERY -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 / LIVE INTERFACE</span>
+          <h2>A full browser workbench, captured live.</h2>
+          <p>
+            Every screenshot below was captured directly from a running Mneme instance — no
+            mockups, no Figma vaporware. Click any screen to inspect it full-size.
+          </p>
+        </div>
+
+        <div class="shot-tabs" role="tablist" aria-label="Interface screenshots">
+          <button class="shot-tab active" data-shot="chat">Chat Workspace</button>
+          <button class="shot-tab" data-shot="dashboard">Dashboard</button>
+          <button class="shot-tab" data-shot="memory">Memory &amp; Curation</button>
+          <button class="shot-tab" data-shot="runs">Agent Harness</button>
+          <button class="shot-tab" data-shot="skills">Skills &amp; 40 Tools</button>
+          <button class="shot-tab" data-shot="canvas">Canvas IDE</button>
+        </div>
+
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <a class="browser-url" id="shot-url" href="http://localhost:8080/chat" target="_blank" rel="noopener" title="Open this page in your local Mneme">http://localhost:8080/chat</a>
+            <button class="zoom-btn" id="shot-zoom-btn" title="Open full-size">Zoom ⤢</button>
+          </div>
+          <div class="browser-viewport" id="shot-viewport">
+            <img id="shot-img" src="assets/chat.png" alt="Mneme Chat Workspace screenshot" loading="lazy" />
+          </div>
+          <div class="shot-caption">
+            <div>
+              <h3 id="shot-title">Chat Workspace (/chat)</h3>
+              <p id="shot-desc">Live model badge, 25 proxy-intercepted slash commands, file browser, instant model switcher, and capped DOM history for long coding sessions.</p>
+            </div>
+            <div class="shot-pills" id="shot-pills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DURABLE AGENT HARNESS & ICM WORKSPACE -->
+    <section id="harness" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 / AGENT HARNESS</span>
+          <h2>Runs that outlive a single turn.</h2>
+          <p>
+            A <strong>run</strong> is a durable multi-step goal backed by <code>harness.db</code>
+            and a self-contained ICM project folder on disk. The harness — not the model — owns
+            plans, checkpoints, verification gates, and cron-style scheduled jobs.
+          </p>
+        </div>
+
+        <div class="harness-grid">
+          <div class="icm-tree">
+            <div class="icm-header">
+              <span class="mono-label">runs/run_8f42a1/</span>
+              <span class="badge badge-pass">VERIFIED</span>
+            </div>
+            <ul class="tree-list" id="icm-tree">
+              <li class="tree-item active" data-file="project"><span class="t-icon">📄</span> PROJECT.md</li>
+              <li class="tree-item" data-file="shared"><span class="t-icon">📁</span> _shared/schema.json</li>
+              <li class="tree-item" data-file="workspace"><span class="t-icon">⚡</span> workspace/ <span class="tree-note">scoped cwd</span></li>
+              <li class="tree-item" data-file="context"><span class="t-icon">📋</span> stages/01_build/CONTEXT.md</li>
+              <li class="tree-item" data-file="check"><span class="t-icon">✅</span> stages/01_build/check.md</li>
+              <li class="tree-item" data-file="artifacts"><span class="t-icon">📦</span> artifacts/report.md</li>
+            </ul>
+            <div class="stage-bar">
+              <div class="stage-step done"><span>01</span> Plan</div>
+              <div class="stage-step done"><span>02</span> Build</div>
+              <div class="stage-step active"><span>03</span> Verify</div>
+              <div class="stage-step"><span>04</span> Ship</div>
+            </div>
+          </div>
+
+          <div class="icm-preview">
+            <div class="icm-preview-head">
+              <code id="icm-filename">PROJECT.md</code>
+              <span class="t-dim" id="icm-role">High-level run index</span>
+            </div>
+            <pre class="icm-code" id="icm-code"></pre>
+            <div class="slash-strip">
+              <span class="mono-label">CHAT SLASH COMMANDS:</span>
+              <code>/run &lt;goal&gt;</code>
+              <code>/pause</code>
+              <code>/replan</code>
+              <code>/note</code>
+              <code>/approve</code>
+              <code>/jobs</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTENSIONS & MULTI-ROLE BENTO -->
+    <section id="extensions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">05 / EXTENSIONS &amp; MODELS</span>
+          <h2>Built to be hacked on.</h2>
+          <p>
+            Extensions are plain HTTP services — never import proxy internals or touch its database.
+            Pair them with Mneme's 4-role model architecture and 19 versioned <code>SKILL.md</code> playbooks.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="bento-tag">EXTENSION · :9090</div>
+            <h3>Canvas IDE</h3>
+            <p>
+              Full browser code editor with live HTML/CSS/JS preview, Python runner, console error
+              capture into a clickable Problems panel, multi-file <code>```file:path</code> scaffolding,
+              and side-by-side AI diff review (Keep / Revert).
+            </p>
+            <div class="bento-meta">
+              <span>CodeMirror</span><span>Live Preview</span><span>Split Diff</span><span>Version History</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-tag">EXTENSION · YAML</div>
+            <h3>Swarms</h3>
+            <p>
+              Declarative multi-agent pipelines in <code>swarm_config.yaml</code>. Agents communicate
+              through files on disk (a shared blackboard) with <code>goto</code>/<code>if</code> branching
+              and serial or parallel fan-out.
+            </p>
+            <div class="bento-meta">
+              <span>Blackboard</span><span>Fan-Out</span><span>Critic Loops</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-tag">EXTENSION · CDP</div>
+            <h3>2-Tier Browser</h3>
+            <p>
+              Compact accessibility-tree refs (<code>@e1</code>, <code>@e2</code>) via CLI without
+              tool-schema bloat, plus an optional autonomous sub-agent pointed at <code>/v1</code>.
+            </p>
+            <div class="bento-meta">
+              <span>Zero Schema Bloat</span><span>Screenshots</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="bento-tag">4 MODEL ROLES · SEAMLESS SWAPPING</div>
+            <h3>Mix local weights &amp; frontier APIs</h3>
+            <div class="roles-row">
+              <div class="role-chip"><strong>Chat</strong><span>Ollama or 300+ models.dev APIs</span></div>
+              <div class="role-chip"><strong>Embedder</strong><span>1024-dim vectors (e.g. qwen3)</span></div>
+              <div class="role-chip"><strong>Labeler</strong><span>Fast non-thinking topic tagger</span></div>
+              <div class="role-chip"><strong>Decision</strong><span>Jev classifier (<code>POST /decide</code>)</span></div>
+            </div>
+            <p class="bento-note">
+              Auto-caches <code>models.dev/api.json</code>, respects native reasoning defaults, and
+              self-heals HTTP 400 mandatory-reasoning errors automatically.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-tag">CONFIG-DRIVEN</div>
+            <h3>160+ Config Keys</h3>
+            <p>
+              42 keys hot-reload on the next request. Agents inspect live settings via
+              <code>list_config_keys</code> and <code>describe_setting</code> instead of guessing.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-tag">SKILLS &amp; MCP</div>
+            <h3>19 Playbooks + Live MCP</h3>
+            <p>
+              Versioned <code>SKILL.md</code> procedures auto-inject when relevant. Hot-add stdio or
+              HTTP MCP servers without restarting the proxy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICKSTART -->
+    <section id="quickstart" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">06 / TRY IT NOW</span>
+          <h2>Up and running in five minutes.</h2>
+          <p>
+            All you need is Python 3 and either a local Ollama server or a hosted API key.
+            No account required. No telemetry.
+          </p>
+        </div>
+
+        <div class="quick-shell">
+          <div class="quick-tabs" role="tablist">
+            <button class="quick-tab active" data-quick="local">Linux / Local</button>
+            <button class="quick-tab" data-quick="pod">Remote GPU Pod</button>
+            <button class="quick-tab" data-quick="sdk">OpenAI SDK</button>
+          </div>
+          <div class="quick-code-wrap">
+            <button class="copy-btn" id="quick-copy">Copy</button>
+            <pre class="quick-code" id="quick-code"></pre>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <div class="sec-icon">⚠️</div>
+          <div>
+            <strong>Built for local &amp; trusted environments.</strong>
+            When tools are enabled, models can run <code>bash</code>, edit files, and call MCP servers
+            on your host without a sandbox. Mneme binds to <code>127.0.0.1</code> by default, supports
+            token/password auth, and lets you lock <code>runtime.hot_reload: false</code> so agents
+            cannot rewrite their own config.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Mneme</strong> · Experimental / pre-1.0 · MIT License
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/flyersean/Mneme" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/flyersean/Mneme/blob/main/README.md" target="_blank" rel="noopener">README</a>
+        <a href="https://github.com/flyersean/Mneme/blob/main/docs/EXTENSION_API.md" target="_blank" rel="noopener">Extension API</a>
+        <a href="https://github.com/flyersean/Mneme/blob/main/docs/harness/USER_GUIDE.md" target="_blank" rel="noopener">Harness Guide</a>
+        <a href="https://github.com/flyersean/Mneme/issues" target="_blank" rel="noopener">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Screenshots -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <img id="lightbox-img" src="assets/chat.png" alt="Full-size Mneme screenshot" />
+  </div>
+
+  <noscript>
+    <div style="max-width:760px;margin:0 auto;padding:24px;color:#cbd5e1;font-family:system-ui,sans-serif">
+      <strong>Mneme</strong> — self-hosted memory, tools, and agent harness for local and hosted models.
+      JavaScript is disabled, so the interactive demos are static. Install with:
+      <code style="display:block;margin-top:8px;padding:10px;background:#0b1220;border-radius:8px;overflow:auto">curl -sSL -o /tmp/install.sh https://raw.githubusercontent.com/flyersean/Mneme/main/scripts/install.sh &amp;&amp; MNEME_BRANCH=main bash /tmp/install.sh</code>
+    </div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
