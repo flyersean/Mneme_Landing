@@ -268,7 +268,7 @@
       live: 'http://localhost:8080/chat',
       img: 'assets/chat.png',
       title: 'Chat Workspace (/chat)',
-      desc: 'Live model badge, 25 proxy-intercepted slash commands, file browser, instant model switcher, and capped DOM history for long coding sessions.',
+      desc: 'Live model badge, 25 proxy-intercepted slash commands, a file browser, an instant model switcher, and capped DOM history for long coding sessions.',
       pills: ['Slash Commands', 'Model Switcher', 'Capped DOM']
     },
     dashboard: {
@@ -276,7 +276,7 @@
       live: 'http://localhost:8080/',
       img: 'assets/dashboard.png',
       title: 'System Dashboard (/)',
-      desc: 'Live model, embedder, and chunk health status with one-click navigation to every subsystem page.',
+      desc: 'Live model, embedder, and chunk-health status, with one-click navigation to every subsystem page.',
       pills: ['Live Status', '13 UI Pages', 'Themeable']
     },
     memory: {
@@ -308,7 +308,7 @@
       live: 'http://localhost:9090/',
       img: 'assets/canvas.png',
       title: 'Canvas IDE Extension (:9090)',
-      desc: 'Browser code editor with live HTML/asset preview, Python runner, console error capture into Problems, multi-file scaffolding, and split AI diff.',
+      desc: 'Browser code editor with a live HTML/asset preview, a Python runner, console-error capture into Problems, multi-file scaffolding, and a split AI diff.',
       pills: ['Live Preview', 'Problems Panel', 'Split Diff']
     }
   };

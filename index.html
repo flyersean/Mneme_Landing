@@ -74,7 +74,7 @@
             <strong>40 toggleable tools + MCP</strong>, a <strong>durable agent harness</strong>,
             and a <strong>full web UI</strong>. Run many proxies side by side — sharing one memory,
             isolating their own, or with memory switched off entirely — and point any OpenAI-compatible
-            client at one: Hermes, Pi, Open WebUI, or a plain SDK, all borrowing the same memory.
+            client at one — Hermes, Pi, Open WebUI, or a plain SDK — all borrowing the same memory.
           </p>
 
           <div class="hero-actions">
@@ -196,7 +196,7 @@
               <rect x="735" y="30" width="205" height="86" rx="12" class="node-box"/>
               <text x="755" y="58" class="node-kicker" fill="var(--cyan)">PERSISTENT MEMORY</text>
               <text x="755" y="82" class="node-title">SQLite + FAISS</text>
-              <text x="755" y="102" class="node-sub">1024-dim · self-healing</text>
+              <text x="755" y="102" class="node-sub">1024-dim · self-healing index</text>
             </g>
 
             <!-- Node: Models -->
@@ -310,7 +310,7 @@
                 <span class="flag on">memory_enabled: true</span>
                 <span class="flag off">inject_enabled: false</span>
               </div>
-              <p>Writes everything it learns into the shared DB, but never gets memory stuffed into its prompt — a clean-context worker that still feeds the brain.</p>
+              <p>It writes everything it learns into the shared DB, but never gets memory stuffed into its prompt — a clean-context worker that still feeds the brain.</p>
             </article>
 
             <article class="fleet-card" data-mode="isolated">
@@ -321,7 +321,7 @@
                 <span class="flag on">memory_enabled: true</span>
                 <span class="flag on">inject_enabled: true</span>
               </div>
-              <p>Its own DB and its own FAISS index. Experiments never leak into your real memory.</p>
+              <p>Its own DB and its own FAISS index. Experiments never leak into the real memory.</p>
             </article>
 
             <article class="fleet-card" data-mode="off">
@@ -337,7 +337,7 @@
           </div>
 
           <div class="fleet-foot">
-            <code>GET /system/status</code> lists every instance on the machine — port, model, running state,
+            <code>GET /system/status</code> lists every instance on the machine: port, model, running state,
             owner PID, and code path. One dashboard manages them all.
           </div>
         </div>
@@ -508,9 +508,9 @@
               <strong>One compatibility detail worth knowing.</strong>
               <code>/health</code> reports the model as <code>text-mneme:64k</code> (or <code>:195k</code>) — a
               fabricated id, not a real model. Hermes refuses to load anything it thinks has under ~64k of
-              context, so the suffix advertises the real context budget with a 64k floor. The model you
+              context, so the suffix advertises the real context budget, floored at 64k. The model you
               actually talk to is the <code>backend</code> field. Select <code>text-mneme:…</code> in the
-              client and ignore it.
+              client and ignore the name.
             </div>
           </div>
         </div>
@@ -525,7 +525,7 @@
           <h2>A full browser workbench, captured live.</h2>
           <p>
             Every screenshot below was captured directly from a running Mneme instance — no
-            mockups, no Figma vaporware. Click any screen to inspect it full-size.
+            mockups, no mock interfaces. Click any screen to inspect it full-size.
           </p>
         </div>
 
@@ -550,7 +550,7 @@
           <div class="shot-caption">
             <div>
               <h3 id="shot-title">Chat Workspace (/chat)</h3>
-              <p id="shot-desc">Live model badge, 25 proxy-intercepted slash commands, file browser, instant model switcher, and capped DOM history for long coding sessions.</p>
+              <p id="shot-desc">Live model badge, 25 proxy-intercepted slash commands, a file browser, an instant model switcher, and capped DOM history for long coding sessions.</p>
             </div>
             <div class="shot-pills" id="shot-pills"></div>
           </div>
@@ -618,7 +618,7 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag">06 / EXTENSIONS &amp; MODELS</span>
-          <h2>Built to be hacked on.</h2>
+          <h2>Built to be extended.</h2>
           <p>
             Extensions are plain HTTP services — never import proxy internals or touch its database.
             Pair them with Mneme's 4-role model architecture and 19 versioned <code>SKILL.md</code> playbooks.
@@ -630,7 +630,7 @@
             <div class="bento-tag">EXTENSION · :9090</div>
             <h3>Canvas IDE</h3>
             <p>
-              Full browser code editor with live HTML/CSS/JS preview, Python runner, console error
+              Full browser code editor with a live HTML/CSS/JS preview, a Python runner, console-error
               capture into a clickable Problems panel, multi-file <code>```file:path</code> scaffolding,
               and side-by-side AI diff review (Keep / Revert).
             </p>
@@ -656,7 +656,7 @@
             <div class="bento-tag">EXTENSION · CDP</div>
             <h3>2-Tier Browser</h3>
             <p>
-              Compact accessibility-tree refs (<code>@e1</code>, <code>@e2</code>) via CLI without
+              Compact accessibility-tree refs (<code>@e1</code>, <code>@e2</code>) via the CLI, without
               tool-schema bloat, plus an optional autonomous sub-agent pointed at <code>/v1</code>.
             </p>
             <div class="bento-meta">
@@ -666,7 +666,7 @@
 
           <article class="bento-card bento-wide">
             <div class="bento-tag">4 MODEL ROLES · SEAMLESS SWAPPING</div>
-            <h3>Mix local weights &amp; frontier APIs</h3>
+            <h3>Mix local weights and frontier APIs</h3>
             <div class="roles-row">
               <div class="role-chip"><strong>Chat</strong><span>Ollama or 300+ models.dev APIs</span></div>
               <div class="role-chip"><strong>Embedder</strong><span>1024-dim vectors (e.g. qwen3)</span></div>
@@ -674,8 +674,8 @@
               <div class="role-chip"><strong>Decision</strong><span>Jev classifier (<code>POST /decide</code>)</span></div>
             </div>
             <p class="bento-note">
-              Auto-caches <code>models.dev/api.json</code>, respects native reasoning defaults, and
-              self-heals HTTP 400 mandatory-reasoning errors automatically.
+              It caches <code>models.dev/api.json</code>, respects native reasoning defaults, and
+              recovers on its own from HTTP 400 mandatory-reasoning errors.
             </p>
           </article>
 
@@ -683,7 +683,7 @@
             <div class="bento-tag">CONFIG-DRIVEN</div>
             <h3>160+ Config Keys</h3>
             <p>
-              42 keys hot-reload on the next request. Agents inspect live settings via
+              42 keys hot-reload on the next request. Agents inspect the live settings via
               <code>list_config_keys</code> and <code>describe_setting</code> instead of guessing.
               Memory itself is a per-proxy switch — see <a href="#multi-proxy">Multi-Proxy</a>.
             </p>
@@ -693,7 +693,7 @@
             <div class="bento-tag">SKILLS &amp; MCP</div>
             <h3>19 Playbooks + Live MCP</h3>
             <p>
-              Versioned <code>SKILL.md</code> procedures auto-inject when relevant. Hot-add stdio or
+              Versioned <code>SKILL.md</code> procedures inject themselves when relevant. Hot-add stdio or
               HTTP MCP servers without restarting the proxy.
             </p>
           </article>
@@ -734,7 +734,7 @@
             <span class="why-step">03</span>
             <h3>Many instances, one design</h3>
             <p>
-              It had to run more than one instance at once, each set up independently — sharing memory,
+              It had to run more than one instance at a time, each set up independently — sharing memory,
               isolating it, or running with memory off. And it had to sit in front of other harnesses,
               not just its own: Hermes and Pi both run through it. A harness, then extensions and an
               extension architecture, grew out of that.
