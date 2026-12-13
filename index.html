@@ -49,6 +49,7 @@
         <a href="#screenshots">Interface</a>
         <a href="#harness">Harness</a>
         <a href="#extensions">Extensions</a>
+        <a href="#why">Why</a>
         <a href="#quickstart" class="nav-cta">Try in 5 min</a>
       </nav>
     </div>
@@ -72,8 +73,8 @@
             <strong>confidence-floored FAISS memory</strong>, <strong>provenance grading</strong>,
             <strong>40 toggleable tools + MCP</strong>, a <strong>durable agent harness</strong>,
             and a <strong>full web UI</strong>. Run many proxies side by side — sharing one memory,
-            isolating their own, or with memory switched off entirely — and swap between local Ollama
-            weights and 300+ hosted models without losing a single memory.
+            isolating their own, or with memory switched off entirely — and point any OpenAI-compatible
+            client at one: Hermes, Pi, Open WebUI, or a plain SDK, all borrowing the same memory.
           </p>
 
           <div class="hero-actions">
@@ -116,7 +117,7 @@
           </div>
           <div class="term-body">
             <div class="term-line"><span class="t-prompt">$</span> <span class="t-cmd">curl -sSL -o /tmp/install.sh https://raw.githubusercontent.com/flyersean/Mneme/main/scripts/install.sh &amp;&amp; bash /tmp/install.sh</span></div>
-            <div class="term-line t-dim"># Point any OpenAI SDK, Open WebUI, Pi, or Canvas IDE at localhost:8080/v1</div>
+            <div class="term-line t-dim"># Point Hermes, Pi, Open WebUI, or any OpenAI SDK at localhost:8080/v1</div>
             <div class="term-divider"></div>
             <div class="term-stream" id="hero-log" aria-live="polite">
               <!-- Animated by app.js -->
@@ -450,6 +451,69 @@
             separate DBs out of one directory — they would fight over a single index file.
           </div>
         </div>
+
+        <!-- Bring your own harness -->
+        <div class="client-block">
+          <div class="client-head">
+            <span class="section-tag">BRING YOUR OWN HARNESS</span>
+            <h3>Mneme is a memory proxy. Keep the harness you already like.</h3>
+            <p>
+              Anything that speaks the OpenAI API can point its base URL at a Mneme proxy and get the
+              memory system for free — retrieval, provenance grading, and persistence all happen
+              proxy-side, before the request ever reaches the model. The client never has to know.
+            </p>
+          </div>
+
+          <div class="client-grid">
+            <article class="client-card">
+              <div class="client-tag">TESTED · HERMES</div>
+              <h4>Hermes, compaction off</h4>
+              <p>
+                A Hermes session with its own compaction disabled, routed through Mneme, holds up well:
+                Mneme's memory carries the context that compaction would have thrown away, so a long
+                session doesn't have to shrink itself to stay coherent.
+              </p>
+              <pre class="client-cfg"><span class="ck">model.base_url</span>  http://localhost:8080/v1
+<span class="ck">compaction</span>      off</pre>
+            </article>
+
+            <article class="client-card">
+              <div class="client-tag">TESTED · PI</div>
+              <h4>Pi coding agent</h4>
+              <p>
+                Same trick, different harness. Point Pi at the proxy and its sessions land in the same
+                memory the web UI reads — a coding session and a chat session can share one brain, or
+                not, depending on which proxy you aim it at.
+              </p>
+              <pre class="client-cfg"><span class="ck">base_url</span>        http://localhost:8080/v1
+<span class="ck">model</span>           text-mneme:64k</pre>
+            </article>
+
+            <article class="client-card">
+              <div class="client-tag">ANY OPENAI CLIENT</div>
+              <h4>Open WebUI, SDKs, scripts</h4>
+              <p>
+                Open WebUI, the OpenAI Python and JS SDKs, curl — if it posts to
+                <code>/v1/chat/completions</code>, it works. Swap the model behind the proxy and every
+                client follows, without reconfiguring any of them.
+              </p>
+              <pre class="client-cfg"><span class="ck">OPENAI_BASE_URL</span> http://localhost:8080/v1
+<span class="ck">OPENAI_API_KEY</span>  mneme</pre>
+            </article>
+          </div>
+
+          <div class="proxy-callout client-note">
+            <div class="proxy-callout-icon">↳</div>
+            <div>
+              <strong>One compatibility detail worth knowing.</strong>
+              <code>/health</code> reports the model as <code>text-mneme:64k</code> (or <code>:195k</code>) — a
+              fabricated id, not a real model. Hermes refuses to load anything it thinks has under ~64k of
+              context, so the suffix advertises the real context budget with a 64k floor. The model you
+              actually talk to is the <code>backend</code> field. Select <code>text-mneme:…</code> in the
+              client and ignore it.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -637,11 +701,64 @@
       </div>
     </section>
 
+    <!-- WHY — personal origin, first person -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">07 / WHY IT EXISTS</span>
+          <h2>I built it to fix one thing, then kept going.</h2>
+          <p>
+            Mneme started as a fix for a specific problem I was having: models that forget.
+            Every session began from zero, so I built the memory system. That was the whole project.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-step">01</span>
+            <h3>Memory first</h3>
+            <p>
+              Everything else came later. The memory system was the reason Mneme exists, and it is
+              still the part I care about most.
+            </p>
+          </article>
+          <article class="why-card">
+            <span class="why-step">02</span>
+            <h3>Config, not code</h3>
+            <p>
+              Once that worked I kept going, but I held to one rule: behavior lives in config files
+              and prompt files that hot-reload, so the system changes without a restart or a code edit.
+            </p>
+          </article>
+          <article class="why-card">
+            <span class="why-step">03</span>
+            <h3>Many instances, one design</h3>
+            <p>
+              It had to run more than one instance at once, each set up independently — sharing memory,
+              isolating it, or running with memory off. And it had to sit in front of other harnesses,
+              not just its own: Hermes and Pi both run through it. A harness, then extensions and an
+              extension architecture, grew out of that.
+            </p>
+          </article>
+        </div>
+
+        <blockquote class="why-closer">
+          <p>
+            Mneme became its own project. It looks like other harnesses, but it doesn't work like them.
+            In one chat I can swap the model, bring back a topic from weeks ago, or change subjects
+            entirely — and the context holds. Restart the system and that same chat is still there.
+            I haven't seen that hold together anywhere else.
+          </p>
+          <footer>— Sean, who built it</footer>
+        </blockquote>
+      </div>
+    </section>
+
     <!-- QUICKSTART -->
     <section id="quickstart" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">07 / TRY IT NOW</span>
+          <span class="section-tag">08 / TRY IT NOW</span>
           <h2>Up and running in five minutes.</h2>
           <p>
             All you need is Python 3 and either a local Ollama server or a hosted API key.
