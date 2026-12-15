@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Things to try — Mneme</title>
+  <meta name="description" content="A showcase of what Mneme's architecture makes easy: two models in one conversation, memory you can copy and diff, novelty measured by distance, per-role proxies, and more." />
+  <link rel="canonical" href="https://flyersean.github.io/Mneme_Landing/ideas.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#050811" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ideas-page">
+  <canvas id="memory-bg" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="6" r="2.5" fill="#22d3ee"/>
+            <circle cx="18" cy="6" r="2.5" fill="#f59e0b"/>
+            <circle cx="12" cy="18" r="2.5" fill="#10b981"/>
+            <path d="M8 7.2L11 15.8M16 7.2L13 15.8M8.5 6H15.5" stroke="#e2e8f0" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-name">Mneme</span>
+        <span class="badge badge-mit">MIT · Open Source</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html#architecture">Architecture</a>
+        <a href="./index.html#memory-lab">Memory Lab</a>
+        <a href="./index.html#multi-proxy">Multi-Proxy</a>
+        <a href="./index.html#screenshots">Interface</a>
+        <a href="./index.html#harness">Harness</a>
+        <a href="./index.html#extensions">Extensions</a>
+        <a href="./ideas.html" class="active">Ideas</a>
+        <a href="./index.html#quickstart" class="nav-cta">Try in 5 min</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="ideas-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          Things to try · 12 ideas
+        </div>
+        <h1>Things to try<br /><span class="gradient-text">with Mneme.</span></h1>
+        <p class="ideas-lede">
+          None of these are features you switch on. They're what falls out of four
+          properties Mneme already has — the proxy is a process you run, memory is a
+          directory on disk, extensions only need HTTP, and almost everything is a
+          config key.
+        </p>
+        <div class="ideas-props">
+          <div class="idea-prop">
+            <span class="idea-prop-k">01</span>
+            <strong>The proxy is a process.</strong> Run two, ten, fifty — each with its own model, config and memory.
+          </div>
+          <div class="idea-prop">
+            <span class="idea-prop-k">02</span>
+            <strong>Memory is a directory.</strong> Plain files plus SQLite. Copy it, share it, isolate it, diff it.
+          </div>
+          <div class="idea-prop">
+            <span class="idea-prop-k">03</span>
+            <strong>Extensions talk HTTP only.</strong> Python, bash, TypeScript — anything that can make a request.
+          </div>
+          <div class="idea-prop">
+            <span class="idea-prop-k">04</span>
+            <strong>Almost everything is a config key.</strong> 175 keys in the map; 46 of them hot-reload without a restart — and so does the tool-loop ceiling, so a long build can be given 300 rounds instead of 30.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEA GRID -->
+    <section id="ideas" class="section section-alt ideas-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">THE SHOWCASE</span>
+          <h2>What this architecture lets you do</h2>
+          <p>Each card says what to try, why it's awkward elsewhere, and what to set. The code is real — copy it.</p>
+        </div>
+
+        <!-- Ideas grid: cards are static HTML so they render without JS -->
+        <div class="ideas-grid">
+
+          <!-- 01 -->
+          <article class="idea-card" data-tag="multi-model">
+            <div class="idea-head">
+              <span class="idea-num">01</span>
+              <span class="idea-tag">multi-model</span>
+            </div>
+            <h3>Two models in one conversation</h3>
+            <p class="idea-what">
+              Run two proxies against the same memory directory and the same session id.
+              Both windows read and write the same transcript — every turn from either
+              side is archived into it.
+            </p>
+            <p class="idea-why">
+              Elsewhere you get one model per conversation, and switching starts fresh or
+              silently drops context. Here the transcript is a file on disk that any number
+              of processes can attach to.
+            </p>
+            <p class="idea-try">
+              <strong>Try:</strong> propose in window A → "critique the last answer" in
+              window B → "revise given the critique" back in A. Nothing gets pasted between them.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+<pre><code>MNEME_CHUNK_DIR=~/mneme/chunks python3 proxy/mneme_proxy.py --port 8080   # model A
+MNEME_CHUNK_DIR=~/mneme/chunks python3 proxy/mneme_proxy.py --port 8082   # model B
+
+# open /chat on both, use the same session id</code></pre>
+            </details>
+            <p class="idea-warn">
+              Take turns deliberately. Two proxies mid-turn at once interleave archives and
+              can produce malformed history.
+            </p>
+          </article>
+
+          <!-- 02 -->
+          <article class="idea-card" data-tag="evaluation">
+            <div class="idea-head">
+              <span class="idea-num">02</span>
+              <span class="idea-tag">evaluation</span>
+            </div>
+            <h3>An honest A/B test on your own data</h3>
+            <p class="idea-what">
+              Give each proxy the same memory directory but a different session id. Both
+              models retrieve from the same accumulated memory, and neither sees the other's
+              answer — so you get a clean side-by-side.
+            </p>
+            <p class="idea-why">
+              Sharing a memory bank usually means sharing a transcript too, and evaluating two
+              models means re-priming each one by hand. Here the shared half is the memory and
+              the separate half is the conversation.
+            </p>
+            <p class="idea-warn">
+              The split is on retrieval, not on injection: session ids are stamped on every
+              chunk and <code>/search</code> can filter by them, but the context builder does
+              not scope by session. Treat "independent transcripts" as "each model only sees
+              its own turns in the chat window."
+            </p>
+            <p class="idea-try">
+              <strong>Try:</strong> ask both the same question with
+              <code>retrieval.inject_min_similarity</code> held fixed, then compare which one
+              cites sources correctly. This is how you find out whether your local 14B is
+              actually worse than the hosted model — on your data, not a benchmark.
+            </p>
+          </article>
+
+          <!-- 03 -->
+          <article class="idea-card" data-tag="workflow">
+            <div class="idea-head">
+              <span class="idea-num">03</span>
+              <span class="idea-tag">workflow</span>
+            </div>
+            <h3>Hand off mid-task: cheap model → strong model</h3>
+            <p class="idea-what">
+              Start on a fast local model for exploration and scaffolding. When the task gets
+              hard, switch the second window to a frontier model and say "continue."
+            </p>
+            <p class="idea-why">
+              Context doesn't survive a model switch elsewhere — you re-explain, or you lose
+              half of what was established.
+            </p>
+            <p class="idea-try">
+              <strong>Try:</strong> do all file reading, grep and summarising on a small local
+              model (free), then hand the actual reasoning to a big hosted one with full history intact.
+            </p>
+          </article>
+
+          <!-- 04 -->
+          <article class="idea-card" data-tag="configuration">
+            <div class="idea-head">
+              <span class="idea-num">04</span>
+              <span class="idea-tag">configuration</span>
+            </div>
+            <h3>Per-role proxies instead of one generalist</h3>
+            <p class="idea-what">
+              One proxy per job — coding, writing, research, critic — each with its own system
+              prompt, its own sampling settings, and its own memory directory so roles don't
+              pollute each other.
+            </p>
+            <p class="idea-why">
+              Custom instructions are global elsewhere; every persona shares one memory bank
+              and one temperature.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+<pre><code># coding instance: sharp and cold
+sampling:
+  temperature: 0.2
+
+# brainstorming instance: loose and warm
+sampling:
+  temperature: 1.1
+
+# per-instance prompt overrides resolve:
+#   instance_&lt;port&gt;/ &gt; &lt;model&gt;/ &gt; default/</code></pre>
+            </details>
+          </article>
+
+          <!-- 05 -->
+          <article class="idea-card" data-tag="extensions">
+            <div class="idea-head">
+              <span class="idea-num">05</span>
+              <span class="idea-tag">extensions</span>
+            </div>
+            <h3>A mind module that runs alongside your chat</h3>
+            <p class="idea-what">
+              Ships as an extension. One "mind module" — creative, guardian, curiosity —
+              becomes its own proxy instance with its own port, config and isolated database,
+              and its output is injected into the main model's thought flow on a cadence.
+            </p>
+            <p class="idea-why">
+              The design point worth stealing: running the module through a proxy rather than
+              as a direct API call gives it novelty mode (<code>/mode/think</code>), the full
+              config surface, and a clean system-prompt boundary for free — while its isolated
+              database means its output never pollutes main memory.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code>python3 extensions/mind-inject/mind_inject.py setup modules/creative.yaml
+  python3 extensions/mind-inject/mind_inject.py run   modules/creative.yaml   # cadence loop</code></pre>
+            </details>
+          </article>
+
+          <!-- 06 -->
+          <article class="idea-card" data-tag="novelty">
+            <div class="idea-head">
+              <span class="idea-num">06</span>
+              <span class="idea-tag">novelty</span>
+            </div>
+            <h3>Novelty mode as an anti-mode-collapse tool</h3>
+            <p class="idea-what">
+              <code>POST /mode/think {problem}</code> runs diverge → forbid → measure → judge:
+              generate a baseline answer, extract its clichés, forbid them at each decision
+              point, generate at varied temperatures plus one deliberately outlandish seed,
+              then score each candidate by embedding distance from prior answers before
+              judging quality.
+            </p>
+            <p class="idea-why">
+              Novelty is measured objectively by distance rather than by asking a model "is
+              this creative?" — which models are terrible at answering honestly.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code>curl -s localhost:8080/mode/think -H 'Content-Type: application/json' \
+    -d '{"problem":"a story about a generation ship","iterations":4}' \
+    | jq '.candidates[] | {novelty}'</code></pre>
+            </details>
+            <p class="idea-warn">Requires <code>storage.memory_only: false</code>. Threshold is
+              <code>novelty.min_dist</code>, default 0.35.</p>
+          </article>
+
+          <!-- 07 -->
+          <article class="idea-card" data-tag="orchestration">
+            <div class="idea-head">
+              <span class="idea-num">07</span>
+              <span class="idea-tag">orchestration</span>
+            </div>
+            <h3>The creative-writing swarm, with novelty turned on</h3>
+            <p class="idea-what">
+              The shipped example swarm is a creative-writing loop: inbox freeze → snapshot →
+              two critics in parallel → gate → synthesize → decide → revise or finalize →
+              promote. It exercises every orchestrator primitive in one config.
+            </p>
+            <p class="idea-why">
+              The interesting move is pointing some steps at <code>/mode/think</code> instead of
+              plain completions, so the divergence step is measured rather than vibed.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code>steps:
+    - name: freeze_idea        # atomic inbox snapshot for this tick
+      swap_dir: input
+
+    - name: snapshot           # copy OUT before consume wipes input.active
+      copy_dir: input.active   # copy_dir + copy_to must always appear together
+
+    - parallel:
+        - name: critic_structure   # leaf steps — no goto/if inside a block,
+          backend: mneme           # and each must write a DISTINCT output file
+          port: 8080
+          read_dir: input.active
+          write_dir: pass1/structure.txt
+
+        - name: critic_prose
+          backend: mneme
+          port: 8082
+          read_dir: input.active
+          write_dir: pass1/prose.txt</code></pre>
+            </details>
+          </article>
+
+          <!-- 08 -->
+          <article class="idea-card" data-tag="memory">
+            <div class="idea-head">
+              <span class="idea-num">08</span>
+              <span class="idea-tag">memory</span>
+            </div>
+            <h3>Memory as an artifact you can version-control</h3>
+            <p class="idea-what">
+              Because memory lives under <code>storage.chunk_dir</code>, it's just files.
+              Snapshot before risky work and restore after; diff two memories to see what
+              this project taught you that last month didn't; share curated knowledge by
+              handing someone your chunk dir minus personal sessions; fork an experiment by
+              copying chunks plus the harness DB.
+            </p>
+            <p class="idea-why">
+              Nothing about retrieval cares whether chunks were created here or copied in
+              from another machine — provenance tags travel with them (<code>[src:]</code> and
+              grade letters), so imported knowledge stays distinguishable from earned knowledge.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code>cp -a chunks chunks.bak        # snapshot before risky work</code></pre>
+            </details>
+          </article>
+
+          <!-- 09 -->
+          <article class="idea-card" data-tag="trust">
+            <div class="idea-head">
+              <span class="idea-num">09</span>
+              <span class="idea-tag">trust</span>
+            </div>
+            <h3>Provenance-aware automation</h3>
+            <p class="idea-what">
+              Every chunk carries a source origin plus a grade A–F describing the honesty of
+              its specific claims. That makes a few things possible that aren't elsewhere:
+              query <code>/search</code> filtered to high-grade chunks only before trusting an
+              answer pipeline built on top of Mneme, rather than trusting whatever surfaces
+              first.
+            </p>
+            <p class="idea-why">
+              Retract bad memories explicitly via
+              <code>/memory/chunks/&lt;id&gt;/remove</code>, restore via
+              <code>/memory/restore</code>, inspect lifecycle through
+              <code>/memory/log</code>. Removed chunks are excluded from normal search unless
+              the caller explicitly passes <code>include_removed=true</code>.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code># let models propose retractions safely gated behind curation flags,
+  # rather than editing their own memory freely:
+  curation:
+    inject_retracted: false   # keeps retracted material out even if referenced
+                              # (the code default is true)</code></pre>
+            </details>
+          </article>
+
+                    <!-- 10 -->
+          <article class="idea-card" data-tag="configuration">
+            <div class="idea-head">
+              <span class="idea-num">10</span>
+              <span class="idea-tag">configuration</span>
+            </div>
+            <h3>A different personality per port, one shared memory</h3>
+            <p class="idea-what">
+              Prompt overrides resolve in a chain: an instance-specific directory wins over a
+              model-specific one, which wins over the default. Two proxies on different ports
+              can therefore run different system prompts while reading the same chunk dir.
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code>instance_8080/   # wins for this port only
+  &lt;model-name&gt;/     # wins for this model everywhere
+  default/         # fallback for everyone else</code></pre>
+            </details>
+          </article>
+
+          <!-- 11 -->
+          <article class="idea-card" data-tag="trust">
+            <div class="idea-head">
+              <span class="idea-num">11</span>
+              <span class="idea-tag">trust</span>
+            </div>
+            <h3>Find out where your model stops being trustworthy</h3>
+            <p class="idea-what">
+              Mneme keeps a capability map: when a model repeatedly fails the same kind of
+              task — computation, live data — it flags that edge and injects a directive
+              instead of letting it grind again.
+            </p>
+            <p class="idea-why">
+              That map is a dashboard you can read. Point it at your own workload and you get
+              a per-model list of "this is where it breaks," earned from real failures rather
+              than a benchmark score.
+            </p>
+            <p class="idea-try">
+              <strong>Try:</strong> run the same week of work through two models and diff their
+              edge maps. The one with fewer edges is the one you should be paying for — and
+              you found out from your own failures, not a leaderboard.
+            </p>
+          </article>
+
+          <!-- 12 -->
+          <article class="idea-card" data-tag="learning">
+            <div class="idea-head">
+              <span class="idea-num">12</span>
+              <span class="idea-tag">learning</span>
+            </div>
+            <h3>Strategies as a library that grows with you</h3>
+            <p class="idea-what">
+              Mneme extracts reusable approaches from sessions that went well and injects them
+              next time — labelled "strategies that worked," and, just as usefully,
+              "strategies that failed."
+            </p>
+            <details class="idea-code">
+              <summary>Setup</summary>
+              <pre><code>STRATEGIES THAT WORKED — repeat this approach:
+    WHEN a page returns empty or JS-only content, do NOT guess or give up …
+
+  STRATEGIES THAT FAILED — do NOT do this:
+    … the model returned an empty response … try a different approach.</code></pre>
+            </details>
+
+            <p class="idea-why">
+              The failed list is the interesting half: it's an anti-example library built from
+              your own mistakes, so you stop repeating them.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAVEATS -->
+    <section id="caveats" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">WORTH KNOWING</span>
+          <h2>Before you try any of this</h2>
+          <p>Six properties that shape how these ideas behave in practice.</p>
+        </div>
+        <div class="caveat-grid">
+          <div class="caveat"><strong>Shared chunk dir = shared transcript</strong><span>Two proxies mid-turn simultaneously interleave archives badly.</span></div>
+          <div class="caveat"><strong>Different session id + shared chunk dir</strong><span>Shared memory AND independent transcripts — the good case.</span></div>
+          <div class="caveat"><strong>Ollama serializes different models</strong><span>Parallel fan-out only speeds up same-model sub-steps locally.</span></div>
+          <div class="caveat"><strong>Hosted backends parallelize genuinely</strong><span>But watch per-key HTTP rate limits on large blocks.</span></div>
+          <div class="caveat"><strong>Novelty mode needs a non-memory-only build</strong><span>It returns an explicit error rather than degrading quietly.</span></div>
+          <div class="caveat"><strong>Preferences inject every turn automatically</strong><span><code>=== USER PREFERENCES ===</code> appears in the injected context.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORE IDEAS -->
+    <section id="more" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">KEEP GOING</span>
+          <h2>Three more worth building</h2>
+          <p>Each one is doable with what ships today — or with a small extension that only speaks HTTP.</p>
+        </div>
+        <div class="more-grid">
+          <article class="more-card">
+            <h3>A role system, not a prompt</h3>
+            <p>Per-instance prompt overrides plus per-role memory dirs give you a small team of
+              specialists on one machine. Add a router proxy in front and you have an org chart
+              made of ports.</p>
+          </article>
+          <article class="more-card">
+            <h3>A trust dashboard from the capability map</h3>
+            <p>The capability-edge map already records where a model fails repeatedly. Read it
+              as a per-model "this is where it breaks" panel — earned from real failures, not
+              benchmark scores.</p>
+          </article>
+          <article class="more-card">
+            <h3>A strategy library you can read like a book</h3>
+            <p>Strategies are extracted automatically and injected next time. Export them and
+              you have a written record of what worked and what didn't on your own work —
+              the failed half especially.</p>
+          </article>
+        </div>
+
+        <!-- CTA -->
+        <div class="ideas-cta">
+          <div>
+            <h3>Want to run one of these?</h3>
+            <p>Five minutes from a clean machine to a proxy on localhost:8080.</p>
+          </div>
+          <div class="ideas-cta-actions">
+            <a href="./index.html#quickstart" class="btn btn-primary">Run it locally</a>
+            <a href="https://github.com/flyersean/Mneme" target="_blank" rel="noopener" class="btn btn-ghost">flyersean/Mneme</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Mneme</strong> · Experimental / pre-1.0 · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Landing</a>
+        <a href="https://github.com/flyersean/Mneme" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/flyersean/Mneme/blob/main/docs/IDEAS.md" target="_blank" rel="noopener">Full ideas doc</a>
+        <a href="https://github.com/flyersean/Mneme/blob/main/docs/EXTENSION_API.md" target="_blank" rel="noopener">Extension API</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ideas page: background constellation + tag filter -->
+  <script src="app.js"></script>
+  <script src="ideas.js"></script>
+</body>
+</html>

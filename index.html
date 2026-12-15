@@ -50,6 +50,7 @@
         <a href="#harness">Harness</a>
         <a href="#extensions">Extensions</a>
         <a href="#why">Why</a>
+        <a href="ideas.html">Ideas</a>
         <a href="#quickstart" class="nav-cta">Try in 5 min</a>
       </nav>
     </div>
@@ -758,11 +759,51 @@
       </div>
     </section>
 
+    <!-- IDEAS TEASER -->
+    <section id="ideas-teaser" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">08 / THINGS TO TRY</span>
+          <h2>What this architecture lets you do.</h2>
+          <p>
+            None of these are features you switch on. They fall out of four properties Mneme
+            already has — the proxy is a process, memory is a directory, extensions only need
+            HTTP, and almost everything is a config key.
+          </p>
+        </div>
+
+        <div class="teaser-grid">
+          <a class="teaser-card" href="ideas.html#ideas">
+            <span class="teaser-num">01</span>
+            <h3>Two models in one conversation</h3>
+            <p>Run two proxies against the same memory and session id. Both windows read and write one transcript — no pasting between them.</p>
+          </a>
+          <a class="teaser-card" href="ideas.html#ideas">
+            <span class="teaser-num">02</span>
+            <h3>An honest A/B test on your own data</h3>
+            <p>Same memory, different session ids. Both retrieve from what you've accumulated, neither sees the other's answer.</p>
+          </a>
+          <a class="teaser-card" href="ideas.html#ideas">
+            <span class="teaser-num">03</span>
+            <h3>Novelty measured by distance</h3>
+            <p><code>/mode/think</code> scores candidates by embedding distance from prior answers — not by asking a model "is this creative?"</p>
+          </a>
+        </div>
+
+        <div class="teaser-cta">
+          <a href="ideas.html" class="btn btn-primary">
+            See all 12 ideas
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- QUICKSTART -->
     <section id="quickstart" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">08 / TRY IT NOW</span>
+          <span class="section-tag">09 / TRY IT NOW</span>
           <h2>Up and running in five minutes.</h2>
           <p>
             All you need is Python 3 and either a local Ollama server or a hosted API key.
